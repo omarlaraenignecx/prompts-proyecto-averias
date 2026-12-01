@@ -1,6 +1,6 @@
 # Cómo se redacta el Informe de Resolución, al estilo del área
 
-**Versión de este recurso: 2026-12-01 (v3: evidencia fotográfica en los rechazos con `evidencias` —§2 punto 7 y §4.6—, con la forma del ejemplo de Miguel, avería 187487. Antes, v2: la tabla de intervalos de mantenimiento la imprime el conector con `mantenimientos`; `desarrollo` queda para el párrafo del dictamen; ejemplo 171469 actualizado. Antes sin versión.)** Quien lo edite actualiza aquí la fecha y la nota de qué cambió.
+**Versión de este recurso: 2026-12-01 (v3.1: en §4.6, una página de documento va sola en su evidencia, porque el conector la imprime a lo alto de la página y juntas no se leen. Antes, v3: evidencia fotográfica en los rechazos con `evidencias` —§2 punto 7 y §4.6—, con la forma del ejemplo de Miguel, avería 187487. Antes, v2: la tabla de intervalos de mantenimiento la imprime el conector con `mantenimientos`; `desarrollo` queda para el párrafo del dictamen; ejemplo 171469 actualizado. Antes sin versión.)** Quien lo edite actualiza aquí la fecha y la nota de qué cambió.
 
 El Informe es el documento que se sube a SIGA y que recibe el taller. Tiene que leerse como los que escribe el área, no como un resumen del chat. Esta guía sale de comparar resoluciones reales (157279, 159886, 160942, 161239, 162130, 162229, 162262, 162922, 163912, 164143, 164276, 171469 y las aceptadas 160579, 161305, 161833, 162526, 162559, 163549, 165694) con lo que genera el conector.
 
@@ -116,7 +116,7 @@ El área la añade cuando el rechazo descansa en algo que se ve: el escáner con
 - **Cuándo:** en un rechazo por causa (§4.2) o por componente (§4.4) cuando una foto del expediente sostiene el análisis. **No** en un rechazo documental ni en uno por mantenimiento (la tabla ya es la evidencia), y **nunca** en un procedente (el conector lo rechaza).
 - **Quién decide:** el técnico. Propón las evidencias en el veredicto, una línea por evidencia (qué documentos y el pie), y van al Informe con su «Generar»; si el técnico las pide, se añaden aunque no las hayas propuesto. Antes de proponer una foto, **mírala** (viene en `expediente_completo` o con `leer_documento`): nunca describas en un pie lo que no viste.
 - **De dónde salen las fotos:** sólo de los documentos de la avería, por su `documentId` (`expediente_completo` / `listar_documentos`). Una imagen va tal cual; de un **PDF** se elige la página (`pagina`, obligatoria); de un **video**, el instante (`segundo`, obligatorio: el de un fotograma que ya viste con `leer_documento`). Una foto que el técnico pegó en el chat **no se puede imprimir**: el conector no la recibe. Pídele que la suba antes a la avería en SIGA y vuelve a leer el expediente.
-- **Cómo se agrupan:** cada evidencia lleva de 1 a 3 fotos que el conector pone lado a lado en una sola imagen (por ejemplo, la endoscopia y el depósito de anticongelante; o tres páginas del manual). Como mucho 6 evidencias y 12 fotos; lo normal son 2 o 3 evidencias.
+- **Cómo se agrupan:** cada evidencia lleva de 1 a 3 fotos que el conector pone lado a lado en una sola imagen (por ejemplo, la endoscopia y el depósito de anticongelante). Como mucho 6 evidencias y 12 fotos; lo normal son 2 o 3 evidencias. **Una página de documento (PDF del manual, carta de diagnóstico, presupuesto) se lee mejor sola en su evidencia**: el conector la imprime a lo alto de la página; dos o tres páginas juntas quedan pequeñas y su texto apenas se lee. Si hacen falta varias páginas, una evidencia por página; junta en una misma evidencia sólo fotos o fotogramas que se entienden de un vistazo.
 - **El pie** (10–400 caracteres, una línea, sin llaves): empieza por el tema y dos puntos y dice el hecho que se ve y por qué importa, en tercera persona y tono técnico, como el resto del Informe. **Sin** «Evidencia N.» (lo pone el conector), sin citar el Seguimiento ni el chat, sin datos personales y sin afirmar más de lo que la imagen enseña. Los de Miguel:
   > Diagnóstico: DTC P15A1 y P15A8 asociados al circuito de presión de aceite del motor, registrados como permanentes.
 
@@ -129,7 +129,7 @@ El área la añade cuando el rechazo descansa en algo que se ve: el escáner con
 "evidencias": [
   { "pie": "Diagnóstico: DTC P15A1 y P15A8 asociados al circuito de presión de aceite del motor, registrados como permanentes.", "fotos": [{ "documentId": 812331 }] },
   { "pie": "Inspección endoscópica y condición de fluidos: …", "fotos": [{ "documentId": 812340, "segundo": 14 }, { "documentId": 812345 }] },
-  { "pie": "Información técnica del fabricante: …", "fotos": [{ "documentId": 812350, "pagina": 3 }, { "documentId": 812350, "pagina": 4 }, { "documentId": 812350, "pagina": 5 }] }
+  { "pie": "Información técnica del fabricante: …", "fotos": [{ "documentId": 812350, "pagina": 3 }] }
 ]
 ```
 (`documentId` ficticios.) El chat de la respuesta enseña cada pie con los documentos de los que salió; en el PDF, cada evidencia en su página. Cambiar una foto o un pie es regenerar: otra versión.
