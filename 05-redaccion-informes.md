@@ -1,6 +1,6 @@
 # Cómo se redacta el Informe de Resolución, al estilo del área
 
-**Versión de este recurso: 2026-10-28 (v2: la tabla de intervalos de mantenimiento la imprime el conector con `mantenimientos`; `desarrollo` queda para el párrafo del dictamen; ejemplo 171469 actualizado. Antes sin versión.)** Quien lo edite actualiza aquí la fecha y la nota de qué cambió.
+**Versión de este recurso: 2026-12-01 (v3: evidencia fotográfica en los rechazos con `evidencias` —§2 punto 7 y §4.6—, con la forma del ejemplo de Miguel, avería 187487. Antes, v2: la tabla de intervalos de mantenimiento la imprime el conector con `mantenimientos`; `desarrollo` queda para el párrafo del dictamen; ejemplo 171469 actualizado. Antes sin versión.)** Quien lo edite actualiza aquí la fecha y la nota de qué cambió.
 
 El Informe es el documento que se sube a SIGA y que recibe el taller. Tiene que leerse como los que escribe el área, no como un resumen del chat. Esta guía sale de comparar resoluciones reales (157279, 159886, 160942, 161239, 162130, 162229, 162262, 162922, 163912, 164143, 164276, 171469 y las aceptadas 160579, 161305, 161833, 162526, 162559, 163549, 165694) con lo que genera el conector.
 
@@ -25,8 +25,9 @@ El generador no decide nada: recibe una decisión ya acordada con el técnico y 
 4. **Cuerpo** = párrafos de `desarrollo` (uno por elemento).
 5. "Lo anterior es explícitamente motivo de una exclusión en los apartados que a continuación se indican:" + cláusulas transcritas (`numerales` + `clausulasLiterales`).
 6. Cierre: "Expuesto lo anterior se informa que GarantiPlus México S.A.P.I. de C.V. no procede / procede con el pago…"
+7. **Sólo en rechazos y sólo si se manda `evidencias`:** en página nueva, «EVIDENCIA FOTOGRÁFICA», la frase «La siguiente evidencia complementa el análisis técnico señalado en la presente resolución.» y una evidencia por página: el pie arriba («Evidencia N. …», centrado y en cursiva) y la imagen abajo, centrada y con margen (§4.6).
 
-Tú solo controlas 3, 4 y 5. Ahí está toda la calidad.
+Tú solo controlas 3, 4, 5 y, si la hay, los pies y las fotos de 7. Ahí está toda la calidad.
 
 ## 3. Reglas de redacción
 
@@ -108,6 +109,31 @@ Cláusulas: `clausulasLiterales` con el inciso de la cláusula 1 que lo excluye 
 
 **Verificado el 06/10/2026 (165728) y el 08/10/2026 (170116):** el conector imprime la tabla de valoración (partidas numeradas, MANO DE OBRA, TOTAL C/IVA) y después las páginas fijas del formato de aceptación del área: carta de recepción del vehículo, listado de documentación requerida para pago, pasos para la carga de documentos en SIGA y proceso SIGA. **Defectos conocidos del conector (pendientes de plantilla):** debajo de la tabla repite el desglose en texto; con partidas de tipo `diverso` las agrupa como "Otros conceptos (n)" y añade una página "Detalle de otros conceptos"; con partidas no autorizadas añade "Conceptos no cubiertos". Los tres se evitan desde aquí mandando solo lo autorizado y consolidado; no los compenses con `desarrollo`. El archivo sale como `RESOLUCIÓN {folio}.pdf` / `.docx`, y `subir_resolucion` lo carga en SIGA con ese nombre.
 
+### 4.6 Evidencia fotográfica (sólo rechazos; desde el 01/12/2026)
+
+El área la añade cuando el rechazo descansa en algo que se ve: el escáner con los códigos de falla, el componente desmontado con el desgaste o la fuga, la endoscopia, el fluido contaminado, la página del manual del fabricante. El modelo es la Resolución 187487 que maquetó Miguel: tres evidencias (diagnóstico; endoscopia y condición de fluidos; información técnica del fabricante), cada una en su página.
+
+- **Cuándo:** en un rechazo por causa (§4.2) o por componente (§4.4) cuando una foto del expediente sostiene el análisis. **No** en un rechazo documental ni en uno por mantenimiento (la tabla ya es la evidencia), y **nunca** en un procedente (el conector lo rechaza).
+- **Quién decide:** el técnico. Propón las evidencias en el veredicto, una línea por evidencia (qué documentos y el pie), y van al Informe con su «Generar»; si el técnico las pide, se añaden aunque no las hayas propuesto. Antes de proponer una foto, **mírala** (viene en `expediente_completo` o con `leer_documento`): nunca describas en un pie lo que no viste.
+- **De dónde salen las fotos:** sólo de los documentos de la avería, por su `documentId` (`expediente_completo` / `listar_documentos`). Una imagen va tal cual; de un **PDF** se elige la página (`pagina`, obligatoria); de un **video**, el instante (`segundo`, obligatorio: el de un fotograma que ya viste con `leer_documento`). Una foto que el técnico pegó en el chat **no se puede imprimir**: el conector no la recibe. Pídele que la suba antes a la avería en SIGA y vuelve a leer el expediente.
+- **Cómo se agrupan:** cada evidencia lleva de 1 a 3 fotos que el conector pone lado a lado en una sola imagen (por ejemplo, la endoscopia y el depósito de anticongelante; o tres páginas del manual). Como mucho 6 evidencias y 12 fotos; lo normal son 2 o 3 evidencias.
+- **El pie** (10–400 caracteres, una línea, sin llaves): empieza por el tema y dos puntos y dice el hecho que se ve y por qué importa, en tercera persona y tono técnico, como el resto del Informe. **Sin** «Evidencia N.» (lo pone el conector), sin citar el Seguimiento ni el chat, sin datos personales y sin afirmar más de lo que la imagen enseña. Los de Miguel:
+  > Diagnóstico: DTC P15A1 y P15A8 asociados al circuito de presión de aceite del motor, registrados como permanentes.
+
+  > Inspección endoscópica y condición de fluidos: se documenta deterioro localizado en la zona interna de cilindro/pistón y una condición anormal del fluido reportada como emulsificación. Ambos hallazgos son compatibles con un proceso térmico y de lubricación de evolución progresiva; la imagen no acredita por sí sola una rotura súbita.
+
+  > Información técnica del fabricante: se establecen cotas y restricciones de reparación para cárter-cilindros, cigüeñal y culata. Estas indicaciones determinan el método de reparación si el componente está fuera de especificación, pero no sustituyen las mediciones que acrediten que el motor reclamado se encuentra fuera de tolerancia.
+- **Fotos que no van:** caras, identificaciones, tarjetas de circulación, placas legibles o cualquier documento con datos del cliente. Si la única foto útil los trae, díselo al técnico y que decida.
+
+```json
+"evidencias": [
+  { "pie": "Diagnóstico: DTC P15A1 y P15A8 asociados al circuito de presión de aceite del motor, registrados como permanentes.", "fotos": [{ "documentId": 812331 }] },
+  { "pie": "Inspección endoscópica y condición de fluidos: …", "fotos": [{ "documentId": 812340, "segundo": 14 }, { "documentId": 812345 }] },
+  { "pie": "Información técnica del fabricante: …", "fotos": [{ "documentId": 812350, "pagina": 3 }, { "documentId": 812350, "pagina": 4 }, { "documentId": 812350, "pagina": 5 }] }
+]
+```
+(`documentId` ficticios.) El chat de la respuesta enseña cada pie con los documentos de los que salió; en el PDF, cada evidencia en su página. Cambiar una foto o un pie es regenerar: otra versión.
+
 ## 5. Antes de generar el definitivo (lista de control; se repite en cada regeneración)
 
 1. El folio del Informe es el folio abierto; contrato, producto y VIN del encabezado son los de la ficha de SIGA y del certificado leído.
@@ -118,7 +144,8 @@ Cláusulas: `clausulasLiterales` con el inciso de la cláusula 1 que lo excluye 
 6. En mantenimiento: la tabla del conector trae todos los servicios y la avería; los días y km cuadran con los comprobantes; las `obs` en rojo son las que marcó el técnico y ninguna cae dentro de la tolerancia.
 7. En procedente: solo partidas autorizadas (consolidadas si son muchas); suman el total; el total es el que irá a los renglones de SIGA; nada de "Detalle de otros conceptos" ni "Conceptos no cubiertos".
 8. El veredicto del documento (`procedente` / `improcedente`) coincide con el color del veredicto acordado con el técnico.
-9. El definitivo se abrió en el navegador y el técnico dijo que sí.
+9. Si hay evidencia fotográfica: cada foto la viste, es de esta avería y no trae datos del cliente; cada pie dice lo que la foto enseña, sin «Evidencia N.» y sin ir más allá; el técnico las aceptó.
+10. El definitivo se abrió en el navegador y el técnico dijo que sí.
 
 ## 6. Ejemplo completo (171469, rechazo por mantenimiento, equivalente al que redactó el área)
 
